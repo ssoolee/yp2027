@@ -31,10 +31,10 @@ function mapSVG(){
  return `<svg viewBox="0 -48 565 620" aria-label="대한민국 16개 시도 입체 지도" role="group">${land}${labels}</svg>`
 }
 function directory(){
- main.innerHTML=`<section class="title"><div><p class="kicker">2027 회계연도</p><h1>전국 지자체 예산 한눈에</h1><p>시·도를 선택하거나 지자체 이름으로 2027년 본예산을 찾아보세요.</p></div><a class="btn blue" href="#compare">지자체 비교하기</a></section>
+ main.innerHTML=`<section class="title"><div><p class="kicker">2027 회계연도</p><h1>전국 지자체 예산 한눈에</h1><p>시·도를 선택하거나 지자체 이름으로 2027년 본예산을 찾아보세요.</p></div><div class="dashlinks"><a class="btn" href="#stats">인구·예산 통계</a><a class="btn blue" href="#sectors">분야별 분석</a><a class="btn" href="#compare">지자체 비교</a></div></section>
  <div class="overview"><div><span>전국 지자체</span><b>243곳</b></div><div><span>고시·예산서 확인</span><b>${primary.length}곳</b></div><div><span>발표·보도 기준</span><b>${counted.length-primary.length}곳</b></div><div><span>금액 미확인</span><b>${243-counted.length}곳</b></div></div>
  <div class="split"><section class="map"><div class="line"><b>대한민국 예산 지도</b><button id="reset">전국 보기</button></div><div id="terrain"></div><div class="line controls"><label for="tilt">기울기</label><input id="tilt" type="range" min="0" max="48" value="${tilt}"><output>${tilt}°</output><span>16개 시·도</span></div></section>
- <section class="card directory"><div class="line"><h2 id="region"></h2><span id="count"></span></div><input id="query" type="search" aria-label="전국 지자체 검색" placeholder="전국 검색 · 예: 서울 중구, 양평군"><div class="line filters"><select id="filter" aria-label="자료 구분"><option value="">모든 자료</option><option>분야별 분석</option><option>고시·예산서</option><option>발표·보도</option><option>금액 미확인</option></select><select id="order" aria-label="정렬"><option value="source">자료 우선</option><option value="money">예산 규모순</option><option value="name">가나다순</option><option value="rate">증감률순</option></select></div><div class="item legend"><span>지자체</span><span>2027년 · 억 원</span><span>증감률</span></div><div id="items"></div></section></div>
+ <section class="card directory"><div class="line"><h2 id="region"></h2><span id="count"></span></div><input id="query" type="search" aria-label="전국 지자체 검색" placeholder="전국 검색 · 예: 서울 중구, 양평군"><div class="line filters"><select id="filter" aria-label="자료 구분"><option value="">모든 자료</option><option>분야별 분석</option><option>고시·예산서</option><option>발표·보도</option><option>금액 미확인</option></select><select id="order" aria-label="정렬"><option value="source">자료 우선</option><option value="pop">인구순</option><option value="per">1인당 예산순</option><option value="money">예산 규모순</option><option value="name">가나다순</option><option value="rate">증감률순</option></select></div><div class="item legend"><span>지자체</span><span>2027년 · 억 원</span><span>증감률</span></div><div id="items"></div></section></div>
  <section class="card"><h2>자료를 읽는 방법</h2><p>세출 분야별 분석은 ${counted.filter(d=>d.e).length}곳, 세입 재원별 분석은 ${counted.filter(d=>d.r).length}곳에서 볼 수 있습니다. 전년도 비교가 가능한 ${counted.filter(d=>d.v[1]).length}곳만 증감률을 표시합니다. ‘약’은 발표·보도 기준 금액입니다.</p></section>`
  const draw=()=>$('#terrain').innerHTML=mapSVG()
  draw()
@@ -52,9 +52,9 @@ function listing(){
  let set=records.filter(x=>term?(x.region+x.name+fullname(x)).replace(/\s/g,'').includes(term):!selected||x.region===selected)
  if(filter)set=set.filter(x=>filter==='분야별 분석'?(x.e||x.r):filter==='금액 미확인'?!x.v:x.kind===filter)
  const score=x=>(x.e||x.r)?0:x.kind==='고시·예산서'?1:x.v?2:3
- set.sort((a,b)=>sortBy==='money'?(b.v?.[0]||0)-(a.v?.[0]||0):sortBy==='rate'?(rate(...(b.v||[]))??-999)-(rate(...(a.v||[]))??-999):sortBy==='name'?a.name.localeCompare(b.name,'ko'):score(a)-score(b))
+ set.sort((a,b)=>sortBy==='pop'?b.pop-a.pop:sortBy==='per'?(person(b.v?.[0],b.pop)??-1)-(person(a.v?.[0],a.pop)??-1):sortBy==='money'?(b.v?.[0]||0)-(a.v?.[0]||0):sortBy==='rate'?(rate(...(b.v||[]))??-999)-(rate(...(a.v||[]))??-999):sortBy==='name'?a.name.localeCompare(b.name,'ko'):score(a)-score(b))
  $('#region').textContent=term?'전국 검색 결과':selected||'전국 지자체'
  $('#count').textContent=set.length+'곳'
- $('#items').innerHTML=set.map(x=>`<a class="item" href="#local/${x.id}"><div><b>${fullname(x)}</b>${mark(x)}</div><b>${x.kind==='발표·보도'?'약 ':''}${won(x.v?.[0])}</b><span>${trend(...(x.v||[]))}</span></a>`).join('')||'<p>검색 결과가 없습니다. 검색어나 자료 구분을 바꿔 보세요.</p>'
+ $('#items').innerHTML=set.map(x=>`<a class="item" href="#local/${x.id}"><div><b>${fullname(x)}</b>${mark(x)}<small style="display:block;color:#506984">인구 ${fmt(x.pop)}명 · 1인당 ${perText(x,x.v?.[0])}</small></div><b>${x.kind==='발표·보도'?'약 ':''}${won(x.v?.[0])}</b><span>${trend(...(x.v||[]))}</span></a>`).join('')||'<p>검색 결과가 없습니다. 검색어나 자료 구분을 바꿔 보세요.</p>'
  $('#items').scrollTop=0
 }

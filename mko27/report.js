@@ -18,12 +18,12 @@ function local(x,k,j){
  const focus=x[k]?.[j],region=provinces.find(p=>p.name===x.region)
  const home=`<div class="crumb"><a href="#all">전국</a> / <a href="#region/${region.id}">${label(x.region)}</a> / <a href="#local/${x.id}">${x.name}</a></div>`
  const sourceRow=`<div class="buttons">${x.source?source(x.source,x.kind==='고시·예산서'?'예산 원문':'근거 자료'):''}${x.source2?source(x.source2,'예산서 공개 페이지'):''}${source(searchURL(x),'공식 예산서 검색')}${x.id===109?'<a class="btn blue" href="../">양평군 전용 분석</a>':''}</div>`
- if(!x.v){main.innerHTML=home+`<section class="card"><h1>${fullname(x)}</h1>${mark(x)}<p>${x.note||'2027년도 확정 본예산의 금액을 확인하지 못했습니다. 예산안이나 이전 연도 수치는 포함하지 않았습니다.'}</p>${sourceRow}</section>`;return}
+ if(!x.v){main.innerHTML=home+`<section class="card"><h1>${fullname(x)}</h1>${mark(x)}<p>${x.note||'2027년도 확정 본예산의 금액을 확인하지 못했습니다. 예산안이나 이전 연도 수치는 포함하지 않았습니다.'}</p>${sourceRow}</section>${profile(x)}`;return}
  const [a,b]=focus?focus.slice(1,3):x.v,[g,h]=x.g
  const sum=focus?x[k].reduce((s,v)=>s+v[1],0):0
  const items=focus?focus[3]?.length?focus[3]:null:g?[['일반회계',g,h],['특별회계',a-g,b&&h?b-h:null]]:null
  main.innerHTML=home+`<section class="summary"><p>${focus?fullname(x)+' · '+x.scope:'2027년 본예산 · '+x.kind}</p><h1>${focus?focus[0]:fullname(x)}</h1><strong>${x.kind==='발표·보도'?'약 ':''}${won(a)}<small> 억 원</small></strong><p>${b?'2026년 '+won(b)+'억 원　·　전년 대비 '+(a>b?'+':'')+won(a-b)+'억 원 ('+fixed(rate(a,b))+')':'같은 범위의 전년도 예산액 미확인'}</p></section>
- ${sourceRow}<p>${x.note||''}</p>
+ ${profile(x,focus)}${sourceRow}<p>${x.note||''}</p>
  ${focus?`<section class="card"><h2>${k==='r'?'세입':'세출'} 내 비중 · ${sum?(100*a/sum).toFixed(2):'0'}%</h2><div class="stack" style="background:#e2edf8"><i style="width:${sum?100*a/sum:0}%;background:#1767cc"></i></div><p>${x.scope} 전체 ${won(sum)}억 원 중 ${won(a)}억 원 · 금액순 ${x[k].filter(v=>v[1]>a).length+1}위 / ${x[k].length}개</p></section>`:''}
  ${items&&a?`<section class="card"><h2>${focus?'세부 항목':'회계별'} 구성</h2><div class="stack">${items.map((v,l)=>`<i title="${v[0]}" style="width:${100*v[1]/a}%;background:hsl(${(211+l*103)%360} 63% 45%)"></i>`).join('')}</div><div class="keys">${items.map((v,l)=>`<span><i class="dot" style="background:hsl(${(211+l*103)%360} 63% 45%)"></i>${v[0]} ${(100*v[1]/a).toFixed(2)}%</span>`).join('')}</div></section>`:''}
  ${!focus&&(x.e||x.r)?'<h2>'+x.scope+' 분야별 분석</h2><p>세입과 세출은 같은 예산을 재원과 사용처로 나눈 금액입니다.</p><div class="analyses">'+ (x.e?bars(x.e,'세출 분야',x.id,'e'):'')+(x.r?bars(x.r,'세입 재원',x.id,'r'):'')+'</div>':''}
@@ -35,13 +35,14 @@ function compare(id){
  main.innerHTML=`<div class="title"><h1>지자체 예산 비교</h1></div><div class="buttons"><select id="one" aria-label="첫 지역">${opts(id)}</select><select id="two" aria-label="둘째 지역">${opts(id===97?109:97)}</select></div><div id="pair"></div>`
  const refresh=()=>{
  const pair=[$('#one'),$('#two')].map(el=>records[+el.value])
- $('#pair').innerHTML=pair[0]===pair[1]?'<p>서로 다른 지자체를 선택하세요.</p>':`<p>총액 비교입니다. 인구·재정 여건과 회계 범위가 다르므로 1인당 규모나 재정 성과를 의미하지 않습니다. 발표·보도 기준은 근사치입니다.</p>`+bars(pair.map(x=>[fullname(x),...x.v]),'본예산 규모')+pair.map(x=>`<a class="btn" href="#local/${x.id}">${fullname(x)} · ${x.kind}</a> `).join('')
+ $('#pair').innerHTML=pair[0]===pair[1]?'<p>서로 다른 지자체를 선택하세요.</p>':`<p>총액 비교입니다. 회계 범위와 행정 여건에 따라 차이가 있습니다. 발표·보도 기준은 근사치입니다.</p>`+bars(pair.map(x=>[fullname(x),...x.v]),'본예산 규모')+pair.map(x=>`<h2>${fullname(x)}</h2>${profile(x)}<a class="btn" href="#local/${x.id}">${fullname(x)} · ${x.kind}</a> `).join('')
  }
  $('#one').onchange=$('#two').onchange=refresh;refresh()
 }
 function render(){
  const [route,id,k,j]=location.hash.slice(1).split('/'),x=records[Number(id)]
- if(route==='local'&&x)local(x,['e','r'].includes(k)?k:'none',Number(j))
+ if(route==='stats'||route==='sectors')stats(route==='sectors')
+ else if(route==='local'&&x)local(x,['e','r'].includes(k)?k:'none',Number(j))
  else if(route==='compare')compare(x?.v?x.id:109)
  else{
  const next=route==='region'&&x?x.region:null
