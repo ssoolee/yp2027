@@ -56,6 +56,6 @@ function listing(){
  set.sort((a,b)=>sortBy==='pop'?b.pop-a.pop:sortBy==='per'?(person(b.v?.[0],b.pop)??-1)-(person(a.v?.[0],a.pop)??-1):sortBy==='money'?(b.v?.[0]||0)-(a.v?.[0]||0):sortBy==='rate'?(rate(...(b.v||[]))??-999)-(rate(...(a.v||[]))??-999):sortBy==='name'?a.name.localeCompare(b.name,'ko'):score(a)-score(b))
  $('#region').textContent=term?'전국 검색 결과':selected||'전국 지자체'
  $('#count').textContent=set.length+'곳'
- $('#items').innerHTML=set.map(x=>`<a class="item" href="#local/${x.id}"><div><b>${fullname(x)}</b>${mark(x)}<small style="display:block;color:#506984">인구 ${fmt(x.pop)}명 · 1인당 ${perText(x,x.v?.[0])}</small></div><b>${x.kind==='발표·보도'?'약 ':''}${won(x.v?.[0])}</b><span>${trend(...(x.v||[]))}</span></a>`).join('')||'<p>검색 결과가 없습니다. 검색어나 자료 구분을 바꿔 보세요.</p>'
+ $('#items').innerHTML=set.map(x=>`<a class="item" href="#local/${x.id}"><div>${friend(x)}<b>${fullname(x)}</b>${mark(x)}<small style="display:block;color:#506984">인구 ${fmt(x.pop)}명 · 1인당 ${perText(x,x.v?.[0])}</small></div><b>${x.kind==='발표·보도'?'약 ':''}${won(x.v?.[0])}</b><span>${trend(...(x.v||[]))}</span></a>`).join('')||'<p>검색 결과가 없습니다. 검색어나 자료 구분을 바꿔 보세요.</p>'
  $('#items').scrollTop=0
 }

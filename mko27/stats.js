@@ -55,7 +55,7 @@ function stats(sector){
   const second=sector?['amount','share','per','change','pop']:['pop','homes','delta','per','amount']
   $('#statsBody').innerHTML=`<div class="tiles stattiles">${tile('검색 결과',rows.length+'곳',sector?field:'지자체')}${tile('지표 확인',valid.length+'곳',title)}${tile('중앙값',median==null?'—':fmt(median,digits)+unit,'표시된 유효 값 기준')}${tile('최댓값',valid.length?val(valid[0],key):'—',valid.length?fullname(valid[0]):'자료 없음')}</div>
   <div class="line"><h3>${sector?field+' · ':''}${title}</h3><small>큰 값부터 · 지역 선택 시 상세 보기</small></div>
-  ${rows.map(x=>`<a class="statrow" href="#local/${x.id}${sector?'/e/'+x.j:''}"><div class="line"><b>${fullname(x)}</b><strong>${val(x,key)}</strong></div>
+  ${rows.map(x=>`<a class="statrow" href="#local/${x.id}${sector?'/e/'+x.j:''}"><div class="line"><b>${friend(x)}${fullname(x)}</b><strong>${val(x,key)}</strong></div>
   <div class="track"><i style="width:${Math.abs(x[key]||0)/max*100}%;background:${x[key]<0?'#c34c45':'#1875c7'}"></i></div>
   <div class="statmeta"><span>${sector?x.scope:x.kind||'예산 미확인'}</span>${second.filter(k=>k!==key).map(k=>`<span>${metrics[k][0]} ${val(x,k)}</span>`).join('')}</div></a>`).join('')||'<p>일치하는 자료가 없습니다. 지역이나 회계 범위를 변경해 보세요.</p>'}`
  }
