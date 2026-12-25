@@ -6,7 +6,7 @@
 .topics button[aria-pressed=true],.topics button:hover{background:white;color:#134c81}
 .extreme{display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#fff4d4,#fffaf0);color:#112e54;border-radius:16px;padding:10px 4px;transition:transform .18s}
 .extreme:hover{transform:translateY(-3px)}.extreme:last-child{background:linear-gradient(135deg,#c6f2ef,#f1fbff)}
-.extreme i{background:url(cities.png) no-repeat;background-size:200% 200%;width:43%;max-width:156px;aspect-ratio:1;filter:drop-shadow(0 6px 4px #14325722)}
+.extreme .friend{height:auto;width:43%;max-width:156px;aspect-ratio:1;filter:drop-shadow(0 6px 4px #14325722)}
 .extreme span{color:#935000;font-weight:800;font-size:15px}.extreme:last-child span{color:#006657}
 .extreme b,.extreme strong{display:block;font-size:19px}.extreme strong{font-size:clamp(21px,2vw,30px);letter-spacing:-.06em;white-space:nowrap}.extreme small{font-size:15px;margin-left:3px}
 #orders{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:0 0 16px}
@@ -16,5 +16,5 @@
 #currentOrder{font-weight:700;color:#105eb8;min-width:42%;text-align:right}
 @media(max-width:1120px){#leaders{grid-template-columns:1fr 1fr}.leadcopy{grid-column:1/-1;padding:0;max-width:55%}.topics{right:20px;top:24px;bottom:auto}#orders button{font-size:16px}}
 @media(max-width:810px){#hero{padding:14px}.topics{position:static;justify-content:center;margin-bottom:10px}.topics button{font-size:13px;padding:7px 6px}.leadcopy{max-width:none;text-align:center}.leadcopy p{margin:0;font-size:12px}#leaders{gap:9px}#orders{grid-template-columns:repeat(3,1fr);gap:6px}#orders button{padding:11px 2px}}
-@media(max-width:610px){.extreme{flex-direction:column;gap:0;text-align:center}.extreme i{width:90px}.extreme b,.extreme span,.extreme small{font-size:14px}.extreme strong{font-size:21px}#orders button{font-size:14px}#orders span{display:block;font-size:18px;margin:0}#hero{padding:11px}.topics{gap:3px}.topics button{flex:auto;padding:7px 1px}.leadcopy h2{font-size:20px}}
+@media(max-width:610px){.extreme{flex-direction:column;gap:0;text-align:center}.extreme .friend{width:90px}.extreme b,.extreme span,.extreme small{font-size:14px}.extreme strong{font-size:21px}#orders button{font-size:14px}#orders span{display:block;font-size:18px;margin:0}#hero{padding:11px}.topics{gap:3px}.topics button{flex:auto;padding:7px 1px}.leadcopy h2{font-size:20px}}
 @media(max-width:365px){.topics button{font-size:11px}.extreme strong{font-size:18px}.extreme small{font-size:12px}#orders button{font-size:13px}}

@@ -1,4 +1,4 @@
-.friend{display:inline-block;object-fit:contain;vertical-align:middle;width:46px;height:46px;flex:none}.friend.original{background-image:url(cities.png);background-size:200% 200%;background-repeat:no-repeat}
+.friend{display:inline-block;object-fit:contain;vertical-align:middle;width:46px;height:46px;flex:none}
 .portrait{float:right;text-align:center;margin:-10px 0 0 12px;max-width:34%;color:inherit}.portrait .friend{width:150px;max-width:100%;height:auto;aspect-ratio:1;display:block;margin:auto;filter:drop-shadow(0 6px 5px #00264c30)}.portrait span:last-child{display:block;font-size:13px;font-weight:600}.portrait:hover span:last-child{text-decoration:underline}
 .summary,.withFriend{display:flow-root}
 #items .friend{float:left;margin:0 5px 0 -3px;width:40px;height:40px}#items small{clear:both}.statrow .friend{margin-right:6px}
@@ -11,3 +11,15 @@
 .friendCard small{color:#456585;margin-top:4px}.friendCard b{margin-top:6px}
 @media(min-width:900px) and (max-width:1130px){header nav{gap:12px;font-size:14px}header .wrap{flex-wrap:wrap;padding:10px 0}}
 @media(max-width:600px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.portrait .friend{width:93px}.portrait{margin:0 0 5px 3px}.portrait span:last-child{font-size:11px}.statrow .friend{width:32px;height:32px;margin-right:2px}#items .friend{width:32px;height:32px;float:none;margin:0}#items .item>div b{display:inline}.summary strong{font-size:clamp(21px,6vw,30px)}.summary{padding:16px 12px}.summary small{font-size:15px}.summary h1{font-size:22px}.friendFilters select{max-width:100%}}
+
+.friendCard a{width:100%;display:flex;flex-direction:column;align-items:center}
+.friendCard button{background:transparent;border:0;color:#1b60a3;font-size:13px;padding:7px 12px;margin-top:4px}
+.friendCard button:hover{background:#e7f2ff}
+.friendCard .friend{transition:transform .2s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.friendCard:hover .friend{transform:translateY(-4px) scale(1.045)}}
+#showToy{width:min(420px,94vw);max-height:92dvh;text-align:center;background:linear-gradient(#f2faff,#fff);border:none;border-radius:24px;padding:25px 12px 8px;color:#103457}
+#showToy::backdrop{background:#071f3bb8}
+#showToy .friend{display:block;width:min(100%,320px,47dvh);height:auto;margin:10px auto;filter:drop-shadow(0 10px 8px #38557320)}
+#showToy h2{font-size:25px}#showToy .buttons{justify-content:center;gap:8px}
+.closeToy{position:absolute;right:12px;top:12px;font-size:22px;line-height:1;padding:7px 10px}
+#showToy p{font-size:13px}#showToy b{font-size:18px}
