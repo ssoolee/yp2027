@@ -1,0 +1,57 @@
+body{background:#f3f6fa;color:#112743;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5}
+nav a.on,nav a:hover{color:#0757b6;border-color:#0757b6}
+nav{gap:28px}
+.search,.metricTitle,.share{display:flex;align-items:center;gap:8px}
+.pdf{background:#113764;color:white;border-color:#113764}
+.pdf:hover{background:#0f4d92}
+.actions{gap:8px}
+.hero{padding:28px 34px;border-radius:18px}
+.hero.overview{background:#092c54;color:white;padding:32px 36px}
+.overview:after{background:linear-gradient(95deg,#092c54 31%,#103966f5 39%,#184c78aa 52%,#16487015 74%,transparent)}
+.overview>svg{width:68%}
+.overview .big{color:white;font-size:56px}
+.overview h1{font-size:21px;font-weight:600}
+.overview .line{margin:2px 0 8px}
+.overview p{color:#dcecff;font-size:15px}
+.overview p span{padding:0 6px}
+.overview .badge{background:#ffffff18;border:1px solid #ffffff38;color:#fff}
+.overview .down{color:#9ce9ff}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.metrics a,.panel,dialog{border:1px solid #dce5ef;border-radius:16px;box-shadow:0 3px 8px #10294204;background:white}
+.metrics a{padding:20px 23px}
+.metrics a:hover{border-color:var(--accent)}
+.metricTitle{font-weight:700}
+.metricTitle svg{color:var(--accent)}
+.trend{margin-left:auto;font-size:13px;color:#556981;font-weight:500}
+.trend span{font-weight:700;font-size:14px}
+.metrics strong{display:block;font:700 32px/1.4 Arial,sans-serif;letter-spacing:-1px;margin:7px 0}
+.metrics small{font:600 16px "Malgun Gothic",sans-serif}
+.share{font-size:13px;color:#53657d;gap:14px}
+.share div{flex:1;background:#e9eff6;height:6px;border-radius:4px}
+.share i{display:block;background:var(--accent);height:100%;border-radius:4px}
+.grid{gap:18px}
+.rank{font-size:15px;min-height:47px}
+.rank.cap{font-size:14px;min-height:36px}
+.delta .rail{position:relative;background:#f2f5fa}
+.delta .rail:after{content:"";position:absolute;inset:0 50% 0 auto;border-right:1px solid #8796ad}
+.rank .rail{height:11px}
+a.rank:hover,.row:hover{background:#eef5ff}
+.rank .up,.rank .down{font-size:14px}
+.down{color:#095bc7}.up{color:#ba392b}
+dialog{width:min(510px,94%);padding:24px;color:inherit}
+dialog::backdrop{background:#061b3766;backdrop-filter:blur(3px)}
+dialog input{width:100%;padding:12px;border:1px solid #abbcd0;border-radius:9px;font:inherit}
+#matches{margin-top:12px;max-height:50vh;overflow:auto}
+#matches small{color:#536681}
+#matches .row{border-bottom:1px solid #e6ecf2;padding:10px}
+#matches b{white-space:nowrap}
+:focus-visible{outline:3px solid #1472d8;outline-offset:2px}
+footer.wrap{padding-top:0}
+main{padding-bottom:0}
+@media(max-width:1080px){.metrics a{padding:16px}.metrics{gap:10px}.trend{font-size:0}nav{gap:15px}.search span{display:none}}
+@media(max-width:960px){nav{gap:0}.overview:after{background:linear-gradient(90deg,#092c54 33%,#092c54d9 48%,transparent)}.metrics strong{font-size:26px}.share{gap:6px}.overview .big{font-size:43px}.hero:not(.overview) .stats{flex-wrap:wrap;row-gap:8px}}
+@media(max-width:760px){.metrics{grid-template-columns:1fr;gap:0;border:1px solid #dce5ef;border-radius:15px;overflow:hidden}.metrics a{border:0;border-radius:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:13px 17px}.metrics a+a{border-top:1px solid #e3ebf3}.metrics strong{font-size:21px;margin:0}.metrics small{font-size:14px}.metricTitle{font-size:15px}.trend{margin-left:0}.trend span{font-size:13px}.share{grid-column:1/-1;gap:14px}.metrics a:hover{background:#f6faff}}
+@media(max-width:640px){.hero,.hero.overview{padding:20px 18px 108px;margin-bottom:14px}.overview:after{background:linear-gradient(#092c54 calc(100% - 105px),transparent calc(100% - 28px))}.overview>svg{width:100%;height:133px}.overview .big{font-size:36px}.overview h1{font-size:18px}.overview .badge{font-size:12px;padding:3px 6px}.overview p{font-size:13px}.overview .line{gap:3px 9px}.actions{gap:5px}.search{padding:7px}.wrap{gap:7px}.metrics{margin-bottom:15px}.rank,.rank.cap,.rank .up,.rank .down{font-size:13px}.stats>div+div{padding-left:8px}.stats>div{padding-right:8px}.stats b{font-size:15px}.stats span{font-size:13px}.brand img{width:47px}.brand{font-size:16px}.panel{margin-bottom:15px}.brand{gap:1px}.pdf{gap:3px}.panel .head{gap:8px}}
+@media(max-width:370px){.metrics a{padding:11px}.metrics strong{font-size:18px}.brand{font-size:15px}.brand img{width:40px}.pdf svg{display:none}.trend span{font-size:12px}.metricTitle{gap:4px}.overview .big{font-size:31px}}
+@media print{.actions{display:none}header{position:static}}
